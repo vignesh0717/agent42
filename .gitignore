@@ -1,0 +1,42 @@
+class Calculator:
+    def add(self, a, b):
+        """Return sum of two numbers"""
+        return a + b
+        
+
+
+def get_three_digit_number(prompt):
+    """Take a valid 3-digit number as input"""
+    while True:
+        try:
+            num = int(input(prompt))
+
+            if 100 <= abs(num) <= 999:
+                return num
+            else:
+                print(" Error: Please enter only a 3-digit number!")
+
+        except ValueError:
+            print(" Invalid input! Please enter a numeric value.")
+
+
+def main():
+  
+    try:
+        num1 = get_three_digit_number("Enter first 3-digit number: ")
+        num2 = get_three_digit_number("Enter second 3-digit number: ")
+
+        calc = Calculator()
+        result = calc.add(num1, num2)
+
+        print(f" Sum = {result}")
+
+    except Exception as e:
+        print("Unexpected Error Occurred:", e)
+
+    finally:
+        print(" Program Completed Successfully")
+
+
+if __name__ == "__main__":
+    main()
